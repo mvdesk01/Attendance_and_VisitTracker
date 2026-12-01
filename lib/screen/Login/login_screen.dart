@@ -338,9 +338,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   }
                 }
 
-                /*else {
-                  await checkBiometrics();
-                }*/
+                // else {
+                //   await checkBiometrics();
+                // }
               } else {
                 // uncomment if login gives the issue in second time login
                 storage.delete(key: 'username');
