@@ -850,7 +850,7 @@ class _TimeLogTableState extends State<TimeLogTable> {
     });
   }
 
-  Future<void> saveTimeLogData() async {
+/*  Future<void> saveTimeLogData() async {
     if (isSaving || isLoadingTimeLogs) return;
 
     // Consider only rows containing entered data.
@@ -878,43 +878,6 @@ class _TimeLogTableState extends State<TimeLogTable> {
       showMessage("Please enter at least one row");
       return;
     }
-
-    // Validate all rows before making API calls.
-    // for (int i = 0; i < enteredRows.length; i++) {
-    //   final row = enteredRows[i];
-    //
-    //   if (row.projectCode == null) {
-    //     showMessage("Select project in row ${i + 1}");
-    //     return;
-    //   }
-    //   if (row.moduleCode == null) {
-    //     showMessage("Select project in row ${i + 1}");
-    //     return;
-    //   }
-    //
-    //   if (row.activityController.text.trim().isEmpty) {
-    //     showMessage("Enter activity in row ${i + 1}");
-    //     return;
-    //   }
-    //
-    //   if (convertTimeToMinutes(row.startTimeController.text) == null) {
-    //     showMessage("Enter valid start time in row ${i + 1}");
-    //     return;
-    //   }
-    //
-    //   if (convertTimeToMinutes(row.endTimeController.text) == null) {
-    //     showMessage("Enter valid end time in row ${i + 1}");
-    //     return;
-    //   }
-    //
-    //   final start = convertTimeToMinutes(row.startTimeController.text)!;
-    //   final end = convertTimeToMinutes(row.endTimeController.text)!;
-    //
-    //   if (start < 515 || end <= start) {
-    //     showMessage("Check start and end time in row ${i + 1}");
-    //     return;
-    //   }
-    // }
 
     for (int i = 0; i < enteredRows.length; i++) {
       final row = enteredRows[i];
@@ -1069,6 +1032,195 @@ class _TimeLogTableState extends State<TimeLogTable> {
       }
     } catch (e) {
       debugPrint("TimeLog save error: $e");
+      if (mounted) {
+        showMessage("Unable to save TimeLog data");
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          isSaving = false;
+        });
+      }
+    }
+  }*/
+  Future<void> saveTimeLogData() async {
+    if (isSaving || isLoadingTimeLogs) return;
+
+    // Consider only rows containing entered data.
+    final enteredRows = timeLogRows.where((row) {
+      final hasData = row.projectCode != null ||
+          row.activityController.text.trim().isNotEmpty ||
+          row.startTimeController.text.trim().isNotEmpty ||
+          row.endTimeController.text.trim().isNotEmpty ||
+          row.problemController.text.trim().isNotEmpty ||
+          row.timeWastedController.text.trim().isNotEmpty;
+
+      return hasData && (row.isNewRow || row.hasChanges);
+    }).toList();
+
+    if (enteredRows.isEmpty) {
+      showMessage("Please enter at least one row");
+      return;
+    }
+
+    // Validate all rows before making API calls.
+    for (int i = 0; i < enteredRows.length; i++) {
+      final row = enteredRows[i];
+
+      if (row.projectCode == null) {
+        showMessage("Select project in row ${i + 1}");
+        return;
+      }
+
+      if (row.activityController.text.trim().isEmpty) {
+        showMessage("Enter activity in row ${i + 1}");
+        return;
+      }
+
+      if (convertTimeToMinutes(row.startTimeController.text) == null) {
+        showMessage("Enter valid start time in row ${i + 1}");
+        return;
+      }
+
+      if (convertTimeToMinutes(row.endTimeController.text) == null) {
+        showMessage("Enter valid end time in row ${i + 1}");
+        return;
+      }
+
+      final start = convertTimeToMinutes(row.startTimeController.text)!;
+      final end = convertTimeToMinutes(row.endTimeController.text)!;
+
+      if (start < 515 || end <= start) {
+        showMessage("Check start and end time in row ${i + 1}");
+        return;
+      }
+    }
+
+    setState(() {
+      isSaving = true;
+    });
+
+    try {
+      final staffCode = await storage.read(key: "Staff_Code");
+
+      if (staffCode == null || staffCode.isEmpty) {
+        showMessage("Staff code not found. Please login again.");
+        return;
+      }
+
+      final List<Map<String, dynamic>> results = [];
+
+      // Submit rows one by one.
+      for (final row in enteredRows) {
+        try {
+          final requestData = {
+            "UserName": staffCode,
+            "LogDate": widget.logdate,
+            "ProjectCode": row.projectCode,
+            "ModuleCode": 0,
+            "Activity": row.activityController.text.trim(),
+            "StartTime": row.startTimeController.text.trim(),
+            "EndTime": row.endTimeController.text.trim(),
+            "ProblemFaced": row.problemController.text.trim().isEmpty
+                ? "NA"
+                : row.problemController.text.trim(),
+            "TimeWasted": row.timeWastedController.text.trim().isEmpty
+                ? "0"
+                : row.timeWastedController.text.trim(),
+            "TransactionID": row.isNewRow ? 0 : row.transactionId,
+            "Flag": row.isNewRow ? "I" : "U",
+          };
+
+          debugPrint("TimeLog Request: ${jsonEncode(requestData)}");
+
+          final response = await DioClientnew().dionew.post(
+            "TimeLogSheet",
+            data: requestData,
+          );
+
+          debugPrint("TimeLog Status Code: ${response.statusCode}");
+          debugPrint("TimeLog Response: ${response.data}");
+
+          String outMsg = "";
+
+          if (response.data is List && response.data.isNotEmpty) {
+            outMsg = response.data[0]["OutMsg"]?.toString() ?? "";
+          }
+
+          final isSuccess = row.isNewRow
+              ? outMsg.toLowerCase().contains("details save successfully")
+              : outMsg.toLowerCase().contains("details updated successfully");
+
+          if (response.statusCode == 201 && isSuccess) {
+            results.add({
+              "success": true,
+              "message": outMsg,
+              "row": row,
+            });
+          } else {
+            results.add({
+              "success": false,
+              "message": outMsg.isEmpty ? "Unexpected API response" : outMsg,
+              "row": row,
+            });
+          }
+        } catch (e) {
+          debugPrint("TimeLog row API error: $e");
+
+          results.add({
+            "success": false,
+            "message": e.toString(),
+            "row": row,
+          });
+        }
+      }
+
+      final successCount = results.where((r) => r["success"] == true).length;
+
+      final failedCount = results.length - successCount;
+
+      final successMessages = results
+          .where((r) => r["success"] == true)
+          .map((r) => r["message"].toString())
+          .where((message) => message.isNotEmpty)
+          .toSet();
+
+      if (!mounted) return;
+
+      if (failedCount == 0) {
+        showMessage(
+          "$successCount row(s) saved successfully. "
+              "${successMessages.join(", ")}",
+        );
+
+        widget.onClose?.call();
+      } else {
+        // Mark successful rows so they are not submitted again.
+        for (final result in results) {
+          if (result["success"] == true) {
+            final TimeLogRowState row = result["row"];
+            row.isNewRow = false;
+            row.hasChanges = false;
+          }
+        }
+
+        if (successCount == 0) {
+          showMessage("Unable to save TimeLog data. Please try again.");
+        } else {
+          showMessage(
+            "$successCount row(s) saved. "
+                "$failedCount row(s) failed. "
+                "${successMessages.join(", ")}",
+          );
+        }
+
+        if (mounted) {
+          setState(() {});
+        }
+      }
+    } catch (e) {
+      debugPrint("TimeLog save error: $e");
+
       if (mounted) {
         showMessage("Unable to save TimeLog data");
       }

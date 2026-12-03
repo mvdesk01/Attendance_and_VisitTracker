@@ -159,7 +159,6 @@ class DatabaseHelper {
     if (result.isNotEmpty) {
       return result.first;
     }
-
     return null;
   }
 
@@ -177,7 +176,6 @@ class DatabaseHelper {
     if (result.isNotEmpty) {
       return result.first;
     }
-
     return null;
   }
 
