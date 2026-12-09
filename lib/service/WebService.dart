@@ -597,7 +597,7 @@ class WebService {
       int pageNumber, int pageSize) async {
     try {
       final uri = Uri.parse(
-          "http://114.143.140.28:8020/api/Visit/GetAllCustomersList/$pageNumber/$pageSize");
+          "https://attendancehj.m-techinnovations.com/api/Visit/GetAllCustomersList/$pageNumber/$pageSize");
 
       final response = await http.get(
         uri,

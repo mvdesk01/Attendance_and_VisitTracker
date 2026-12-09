@@ -150,7 +150,7 @@ class VisitDropdownScreenState extends State<VisitStartStopScreen>
     try {
       final response = await http.get(
         Uri.parse(
-            'http://114.143.140.28:8020/api/Visit/GetAllVisit/$staffcode/1/50'),
+            'https://attendancehj.m-techinnovations.com/api/Visit/GetAllVisit/$staffcode/1/50'),
         headers: <String, String>{
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
@@ -573,7 +573,7 @@ class VisitDropdownScreenState extends State<VisitStartStopScreen>
     try {
       final response = await http.post(
           Uri.parse(
-              "http://114.143.140.28:8020/api/Visit/UpdateStatusStartLatLong/${visit.srNo}/${latitude.toStringAsFixed(8)}/${longitude.toStringAsFixed(8)}/S"),
+              "https://attendancehj.m-techinnovations.com/api/Visit/UpdateStatusStartLatLong/${visit.srNo}/${latitude.toStringAsFixed(8)}/${longitude.toStringAsFixed(8)}/S"),
           headers: <String, String>{
             'Content-Type': 'application/json',
             'Authorization': 'Bearer $token', // Ensure token is valid
@@ -683,7 +683,7 @@ class VisitDropdownScreenState extends State<VisitStartStopScreen>
     try {
       final response = await http.post(
         Uri.parse(
-            'http://114.143.140.28:8020/api/Visit/InsertUpdateTrackingRecords'),
+            'https://attendancehj.m-techinnovations.com/api/Visit/InsertUpdateTrackingRecords'),
         headers: {'Content-Type': 'application/json'},
         body: json.encode({
           "transactionId": 'string',

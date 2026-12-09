@@ -1377,7 +1377,7 @@ Future<bool> _trySendToApiWithRetries(Map<String, dynamic> payload, {int maxAtte
   while (attempt < maxAttempts) {
     attempt++;
     try {
-      final uri = Uri.parse('http://114.143.140.28:8020/api/Visit/InsertUpdateTrackingRecords');
+      final uri = Uri.parse('https://attendancehj.m-techinnovations.com/api/Visit/InsertUpdateTrackingRecords');
 
       final HttpClient client = HttpClient()
         ..badCertificateCallback = (X509Certificate cert, String host, int port) {
@@ -1667,7 +1667,7 @@ Future<void>  sendLocationIOS(
   }
 
   try {
-    final uri = Uri.parse('http://114.143.140.28:8020/api/Visit/InsertUpdateTrackingRecords');
+    final uri = Uri.parse('https://attendancehj.m-techinnovations.com/api/Visit/InsertUpdateTrackingRecords');
     final payload = {
       "transactionId": "string",
       "transactionDate": transactionDate,
