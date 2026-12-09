@@ -15,13 +15,14 @@ import 'package:attendance_system_ios/simple_bloc_observer.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:workmanager/workmanager.dart';
+
+import 'firebase_options.dart';
 
 final FlutterLocalNotificationsPlugin notificationsPlugin =
     FlutterLocalNotificationsPlugin();
@@ -42,7 +43,8 @@ void main() async {
   //     options: DefaultFirebaseOptions.currentPlatform,
   //   );
   // }
-  await Firebase.initializeApp();
+  // await Firebase.initializeApp();
+  await initializeFirebase();
 
   // Report Flutter framework errors to Crashlytics
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
@@ -124,6 +126,26 @@ void handleNotificationResponse(String? payload) {
       '/track_visit_location',
       arguments: payload,
     );
+  }
+}
+
+Future<void> initializeFirebase() async {
+  try {
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    } else {
+      debugPrint('Firebase is already initialized.');
+    }
+  } on FirebaseException catch (e) {
+    if (e.code == 'duplicate-app') {
+      // The default Firebase app already exists.
+      debugPrint('Firebase default app already exists.');
+      Firebase.app();
+    } else {
+      rethrow;
+    }
   }
 }
 

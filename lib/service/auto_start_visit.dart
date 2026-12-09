@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:ui';
 
 import 'package:android_alarm_manager_plus/android_alarm_manager_plus.dart';
 import 'package:flutter/cupertino.dart';
@@ -101,7 +100,7 @@ class AutoStartVisit {
           return true;
         };
 
-      final uri = Uri.parse("http://114.143.140.28:8020/api/Visit/UpdateStatusStartLatLong/${visit.srNo}/${latitude.toStringAsFixed(8)}/${longitude.toStringAsFixed(8)}/S");
+      final uri = Uri.parse("https://attendancehj.m-techinnovations.com/api/Visit/UpdateStatusStartLatLong/${visit.srNo}/${latitude.toStringAsFixed(8)}/${longitude.toStringAsFixed(8)}/S");
 
       final HttpClientRequest request = await client.postUrl(uri);
       request.headers.set(HttpHeaders.contentTypeHeader, "application/json");

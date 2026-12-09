@@ -52,7 +52,9 @@ class _LoginScreenState extends State<LoginScreen> {
   LocalAuthentication auth = LocalAuthentication();
 
   @override
-  void activate() {}
+  void activate() {
+    super.activate();
+  }
 
   final ButtonStyle raisedButtonStyle = ElevatedButton.styleFrom(
     foregroundColor: Colors.white, backgroundColor: MyColors.lightBlue,
@@ -257,7 +259,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   }
                 }*/
 
-                /*       else {
+                       else {
                   // User login - check registered device UUID
                   String? responseDeviceId = state.loginResponse!.message!.uuid;
 
@@ -334,11 +336,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       timeInSecForIosWeb: 1,
                     );
                   }
-                }*/
-
-                else {
-                  await checkBiometrics();
                 }
+
+                // else {
+                //   await checkBiometrics();
+                // }
               } else {
                 // uncomment if login gives the issue in second time login
                 storage.delete(key: 'username');
@@ -508,47 +510,50 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         Padding(
                           padding: const EdgeInsets.all(12),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 4,
+                            runSpacing: 4,
                             children: [
                               TextButton(
                                 onPressed: () {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                        builder: (_) =>
-                                            const PasswordRetrieval()),
-                                  );
-                                },
-                                child: const Text("Password\nRetrieval"),
-                              ),
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (_) => const ForgotPassword()),
+                                      builder: (_) => const PasswordRetrieval(),
+                                    ),
                                   );
                                 },
                                 child: const Text(
-                                    " Forgot Password?\n(only for operators) "),
+                                  'Password\nRetrieval',
+                                  textAlign: TextAlign.center,
+                                ),
                               ),
-                              // const SizedBox(width: 10),
                               TextButton(
                                 onPressed: () {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                        builder: (_) => const RegisterScreen()),
+                                      builder: (_) => const ForgotPassword(),
+                                    ),
                                   );
                                 },
-                                child: const Text("Register"),
+                                child: const Text(
+                                  'Forgot Password?\n(only for operators)',
+                                  textAlign: TextAlign.center,
+                                ),
                               ),
                               TextButton(
                                 onPressed: () {
-                                  FirebaseCrashlytics.instance.crash();
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const RegisterScreen(),
+                                    ),
+                                  );
                                 },
-                                child: const Text("Test"),
+                                child: const Text('Register'),
                               ),
                             ],
                           ),

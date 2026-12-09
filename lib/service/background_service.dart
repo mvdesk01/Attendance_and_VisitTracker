@@ -4,7 +4,6 @@ import 'dart:io';
 import 'dart:ui';
 import 'package:attendance_system_ios/main.dart';
 import 'package:battery_plus/battery_plus.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -1378,7 +1377,7 @@ Future<bool> _trySendToApiWithRetries(Map<String, dynamic> payload, {int maxAtte
   while (attempt < maxAttempts) {
     attempt++;
     try {
-      final uri = Uri.parse('http://114.143.140.28:8020/api/Visit/InsertUpdateTrackingRecords');
+      final uri = Uri.parse('https://attendancehj.m-techinnovations.com/api/Visit/InsertUpdateTrackingRecords');
 
       final HttpClient client = HttpClient()
         ..badCertificateCallback = (X509Certificate cert, String host, int port) {
@@ -1668,7 +1667,7 @@ Future<void>  sendLocationIOS(
   }
 
   try {
-    final uri = Uri.parse('http://114.143.140.28:8020/api/Visit/InsertUpdateTrackingRecords');
+    final uri = Uri.parse('https://attendancehj.m-techinnovations.com/api/Visit/InsertUpdateTrackingRecords');
     final payload = {
       "transactionId": "string",
       "transactionDate": transactionDate,

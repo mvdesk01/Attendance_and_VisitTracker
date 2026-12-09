@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:attendance_system_ios/model/VisitData/fetch_visit_details_by_srno.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -203,13 +204,15 @@ class _LiveTrackVisitState extends State<LiveTrackVisit> {
   }
 
   Future<void> GetVisitInfoBySrNo()async {
-    if (widget.srno == null || widget.srno!.isEmpty) {
-      print("Error: widget.srno is null or empty");
+    if (widget.srno == null || widget.srno.isEmpty) {
+      if (kDebugMode) {
+        print("Error: widget.srno is null or empty");
+      }
       return;
     }
     try{
       final response = await http.get(
-        Uri.parse("http://114.143.140.28:8020/api/Visit/GetVisitInfoBySrNo?SrNo=${widget.srno}"),
+        Uri.parse("https://attendancehj.m-techinnovations.com/api/Visit/GetVisitInfoBySrNo?SrNo=${widget.srno}"),
         headers: <String, String>{
           'accept': '*/*', // Matches the cURL command
           'Authorization': 'Bearer $token', // Ensure token is valid
