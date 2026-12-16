@@ -239,7 +239,7 @@ class _HomeScreenState extends State<HomeScreen> {
       final response = await http
           .post(
             Uri.parse(
-              'http://114.143.140.28:8091/api/InOut/InOutDetails',
+              'https://attendancekd.m-techinnovations.com/api/InOut/InOutDetails',
             ),
             headers: {
               "Content-Type": "application/json",
@@ -417,7 +417,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
       final response = await http
           .post(
-            Uri.parse('http://114.143.140.28:8091/api/InOut/InOutDetails'),
+            Uri.parse('https://attendancekd.m-techinnovations.com/api/InOut/InOutDetails'),
             headers: {
               "Content-Type": "application/json",
               'Authorization': 'Bearer $Auth_Token'
@@ -1126,7 +1126,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<String?> getShiftType(String date) async {
     try {
       final uri = Uri.parse(
-        'http://114.143.140.28:8091 /api/InOut/CheckShiftType',
+        'https://attendancekd.m-techinnovations.com /api/InOut/CheckShiftType',
       ).replace(
         queryParameters: {
           'staffCode': staffCode!,
@@ -2744,7 +2744,7 @@ class _HomeScreenState extends State<HomeScreen> {
       String TransactionDate, String TransactionTime, String StaffCode) async {
     try {
       final response = await http.post(
-        Uri.parse("http://114.143.140.28:8091/api/InOut/InOutLastFlag"),
+        Uri.parse("https://attendancekd.m-techinnovations.com/api/InOut/InOutLastFlag"),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
           'Authorization': 'Bearer $Auth_Token',
@@ -2789,7 +2789,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<bool> getOutEntryFromDataBase(
       String TransactionDate, String TransactionTime, String StaffCode) async {
     final response = await http.post(
-      Uri.parse("http://114.143.140.28:8091/api/InOut/InOutLastFlag"),
+      Uri.parse("https://attendancekd.m-techinnovations.com/api/InOut/InOutLastFlag"),
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': 'Bearer $Auth_Token',
@@ -2829,7 +2829,7 @@ class _HomeScreenState extends State<HomeScreen> {
     try {
       print("plantcode" + plantcode);
       final response = await http.post(
-        Uri.parse("http://114.143.140.28:8091/api/InOut/InOutSaveData"),
+        Uri.parse("https://attendancekd.m-techinnovations.com/api/InOut/InOutSaveData"),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
           'Authorization': 'Bearer $Auth_Token',
@@ -2933,7 +2933,7 @@ class _HomeScreenState extends State<HomeScreen> {
     try {
       print("plantcodeout" + plantcode);
       final response = await http.post(
-        Uri.parse("http://114.143.140.28:8091/api/InOut/InOutSaveData"),
+        Uri.parse("https://attendancekd.m-techinnovations.com/api/InOut/InOutSaveData"),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
           'Authorization': 'Bearer $Auth_Token',
@@ -3050,7 +3050,7 @@ class _HomeScreenState extends State<HomeScreen> {
       String plantcode) async {
     try {
       final response = await http.post(
-        Uri.parse("http://114.143.140.28:8091/api/InOut/InOutSaveData"),
+        Uri.parse("https://attendancekd.m-techinnovations.com/api/InOut/InOutSaveData"),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
           'Authorization': 'Bearer $Auth_Token',

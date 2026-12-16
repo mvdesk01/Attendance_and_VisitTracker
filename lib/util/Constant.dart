@@ -1,7 +1,8 @@
 class Constant {
 
   // static String baseUrl = 'http://114.143.140.28:8091/';
-  static String baseUrl = 'http://114.143.140.28:8091/';
+  // static String baseUrl = 'http://114.143.140.28:8091/';
+  static String baseUrl = 'https://attendancekd.m-techinnovations.com/';
 
   static String loginUrl = baseUrl + 'Users/GetLoginData?';
   static String staffDetailsUrl = baseUrl + 'api/GatePass/GetStaffDetails/';

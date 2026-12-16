@@ -100,7 +100,7 @@ class _AttendanceReportState extends State<AttendanceReport> {
 
       final response = await http
           .post(
-        Uri.parse('http://114.143.140.28:8091/api/InOut/InOutDetails'),
+        Uri.parse('https://attendancekd.m-techinnovations.com/api/InOut/InOutDetails'),
         headers: {
           "Content-Type": "application/json",
           'Authorization': 'Bearer $token'
@@ -268,7 +268,7 @@ class _AttendanceReportState extends State<AttendanceReport> {
 
       final response = await http
           .post(
-        Uri.parse('http://114.143.140.28:8091/api/InOut/InOutDetails'),
+        Uri.parse('https://attendancekd.m-techinnovations.com/api/InOut/InOutDetails'),
         headers: {
           "Content-Type": "application/json",
           'Authorization': 'Bearer $token'

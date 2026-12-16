@@ -32,7 +32,7 @@ class _PasswordRetrievalState extends State<PasswordRetrieval> {
     try {
       final response = await http.get(
         Uri.parse(
-          "http://114.143.140.28:8091/Users/RetrivePassword?staffCode=$staffCode",
+          "https://attendancekd.m-techinnovations.com/Users/RetrivePassword?staffCode=$staffCode",
         ),
         headers: {
           "accept": "*/*",

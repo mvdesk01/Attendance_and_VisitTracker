@@ -589,7 +589,7 @@ class WebService {
       int pageSize) async {
     try {
       final uri = Uri.parse(
-          "http://114.143.140.28:8091/api/Visit/GetAllCustomersList/$pageNumber/$pageSize");
+          "https://attendancekd.m-techinnovations.com/api/Visit/GetAllCustomersList/$pageNumber/$pageSize");
 
       final response = await http.get(
         uri,
@@ -697,7 +697,7 @@ class WebService {
           "/" +
           encodedToDate);
 
-//http://114.143.140.28:8091/api/Visit/GetVisitByFromDateToDate/CD02974/1/50/01%2F10%2F2024/25%2F11%2F2024
+//https://attendancekd.m-techinnovations.com/api/Visit/GetVisitByFromDateToDate/CD02974/1/50/01%2F10%2F2024/25%2F11%2F2024
       final response = await http.get(
         Uri.parse(Constant.getVisitByFromDateToDate +
             UserId +
